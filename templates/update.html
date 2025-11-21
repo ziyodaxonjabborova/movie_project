@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="uz">
+{% load static %}
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edit Movie</title>
+<link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<div class="container">
+<div class="header">
+<div class="brand"><div class="logo">OM</div><div><h2 style="margin:0">Filmni tahrirlash</h2></div></div>
+<div class="nav"><a href="{% url 'home' %}" class="small-btn">Orqaga</a></div>
+</div>
+
+
+<div class="form-card">
+<form action="{% url 'update' movie.pk %}" method="post" enctype="multipart/form-data">{% csrf_token %}
+<!-- Bu yerda qiymatlar serverdan kelib form maydonlariga value sifatida tushadi -->
+<div class="form-row">
+<div class="field">
+<label for="title">Sarlavha</label>
+<input required id="title" name="title" type="text" value="{{movie.title}}" >
+</div>
+<div class="field">
+<label for="year">Yil</label>
+<input required id="year" name="year" type="number" min="1888" max="2100" value="{{movie.year}}">
+</div>
+</div>
+
+
+<div class="field">
+<label for="genre">Janr</label>
+<input required id="genre" name="genre" type="text" value="{{movie.genre}}">
+</div>
+
+<div class="field">
+    <label for="genre">Duration</label>
+    <input required id="genre" name="duration" type="text" value="{{movie.duration}}">
+    </div>
+
+    <div class="field">
+        <label for="genre">Rejissyor</label>
+        <input required id="genre" name="director" type="text" value="{{movie.director}}">
+        </div>
+
+
+
+
+<div class="field">
+<label for="desc">Tavsif</label>
+<textarea required id="desc" name="desc">{{movie.desc}}</textarea>
+</div>
+
+
+<div class="field">
+<label for="poster">Poster (rasm) — yangi yuklash ixtiyoriy</label>
+<input id="poster" name="image" type="file" accept="image/*">
+</div>
+
+
+<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px">
+<a href="{% url 'home' %}" class="small-btn">Bekor qilish</a>
+<button class="button" type="submit">O'zgartirishni saqlash</button>
+</div>
+</form>
+</div>
+</div>
+</body>
+</html>
